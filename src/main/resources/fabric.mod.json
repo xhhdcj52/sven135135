@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "sven5helper",
+  "version": "${version}",
+  "name": "Sven T5 Helper",
+  "description": "Outlines the possessed Alpha Chief in the Sven Packmaster Tier V fight and draws a tracer to it.",
+  "authors": [],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.sven5helper.Sven5HelperClient"
+    ]
+  },
+  "mixins": [
+    "sven5helper.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
