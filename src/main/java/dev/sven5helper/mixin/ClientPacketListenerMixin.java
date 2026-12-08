@@ -13,6 +13,7 @@ public abstract class ClientPacketListenerMixin {
 
 	@Inject(method = "handleParticleEvent", at = @At("HEAD"))
 	private void sven5helper$onParticle(ClientboundLevelParticlesPacket packet, CallbackInfo ci) {
-		PossessedTracker.onParticle(packet.getParticle(), packet.getX(), packet.getY(), packet.getZ());
+		// ClientboundLevelParticlesPacket became a record in 26.3, so the getters are now record accessors.
+		PossessedTracker.onParticle(packet.particle(), packet.x(), packet.y(), packet.z());
 	}
 }
