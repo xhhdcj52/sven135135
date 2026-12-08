@@ -1,0 +1,42 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      # Files uploaded through the GitHub web page lose the executable bit.
+      - run: chmod +x gradlew
+
+      - run: ./gradlew build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sven5helper-mod
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+
+      - name: Inspect game classes
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          JAR=$(grep -rl --include='*.jar' 'net/minecraft/network/protocol/game/ClientboundLevelParticlesPacket.class' ~/.gradle 2>/dev/null | head -1)
+          echo "Game jar: $JAR"
+          echo "=== ClientboundLevelParticlesPacket"
+          javap -p -cp "$JAR" net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket
+          echo "=== mixin targets (each line must say FOUND)"
+          javap -p -cp "$JAR" net.minecraft.client.multiplayer.ClientPacketListener | grep -q ' handleParticleEvent(' && echo "FOUND ClientPacketListener.handleParticleEvent" || echo "MISSING ClientPacketListener.handleParticleEvent"
+          javap -p -cp "$JAR" net.minecraft.world.entity.Entity | grep -q ' isCurrentlyGlowing()' && echo "FOUND Entity.isCurrentlyGlowing" || echo "MISSING Entity.isCurrentlyGlowing"
+          javap -p -cp "$JAR" net.minecraft.world.entity.Entity | grep -q ' getTeamColor()' && echo "FOUND Entity.getTeamColor" || echo "MISSING Entity.getTeamColor"

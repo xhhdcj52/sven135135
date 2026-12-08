@@ -5,8 +5,8 @@ the **currently possessed Alpha Chief** in red and draws a **tracer line** to it
 
 ## Build
 1. Install **JDK 25** and make sure Gradle runs on it (Loom for 26.3 requires a Java 25 Gradle JVM).
-2. The Gradle wrapper is included (`gradlew`, `gradlew.bat`, `gradle/wrapper/`), pinned to **Gradle 9.6.0**, the
-   version Fabric's 26.3 announcement recommends. It was generated offline and has not been run. If Loom rejects
+2. The Gradle wrapper is included (`gradlew`, `gradlew.bat`, `gradle/wrapper/`), pinned to **Gradle 9.8.0**, the minimum
+   that Loom 1.19 requires (an older 9.6.0 failed in CI). If Loom rejects
    that Gradle version, use the version named in its error, or copy the wrapper from the `26.3` branch of
    https://github.com/FabricMC/fabric-example-mod. Do not run a bare `gradle wrapper` with an old system Gradle:
    it would pin that old version, which cannot build 26.x.
